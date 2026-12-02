@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://lynesaaronpieper.github.io/nachgluehen/img/vorschau.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div class="bokeh" id="bokeh" aria-hidden="true"></div>
@@ -53,12 +53,14 @@
       </div>
 
       <div class="kacheln" id="kacheln">
-        <button type="button" aria-label="Tannenbaum" class="k schwarz"><svg viewBox="0 0 40 40"><path d="M20 4 L29 16 H24 L32 26 H25 L33 34 H7 L15 26 H8 L16 16 H11 Z" fill="#E9B949"/><rect x="18" y="34" width="4" height="4" fill="#E9B949"/></svg></button>
-        <button type="button" aria-label="Stern" class="k gruen"><svg viewBox="0 0 40 40"><path d="M20 4l4.7 10.2 11.2 1.2-8.4 7.5 2.4 11L20 28.4l-9.9 5.5 2.4-11-8.4-7.5 11.2-1.2z" fill="#fff"/></svg></button>
-        <button type="button" aria-label="Christbaumkugel" class="k gold"><svg viewBox="0 0 40 40"><rect x="17" y="6" width="6" height="5" fill="#1A1A1A"/><circle cx="20" cy="23" r="12" fill="#B20D1C"/></svg></button>
-        <button type="button" aria-label="Schallplatte" class="k schwarz"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#E9B949"/><circle cx="20" cy="20" r="5" fill="#B20D1C"/></svg></button>
-        <button type="button" aria-label="Zuckerstange" class="k streifen"></button>
+        <button type="button" aria-label="Vocals" aria-pressed="false" data-spur="vocals" class="k schwarz"><svg viewBox="0 0 40 40"><path d="M20 4 L29 16 H24 L32 26 H25 L33 34 H7 L15 26 H8 L16 16 H11 Z" fill="#E9B949"/><rect x="18" y="34" width="4" height="4" fill="#E9B949"/></svg></button>
+        <button type="button" aria-label="Beats" aria-pressed="false" data-spur="beats" class="k gruen"><svg viewBox="0 0 40 40"><path d="M20 4l4.7 10.2 11.2 1.2-8.4 7.5 2.4 11L20 28.4l-9.9 5.5 2.4-11-8.4-7.5 11.2-1.2z" fill="#fff"/></svg></button>
+        <button type="button" aria-label="Chords" aria-pressed="false" data-spur="chords" class="k gold"><svg viewBox="0 0 40 40"><rect x="17" y="6" width="6" height="5" fill="#1A1A1A"/><circle cx="20" cy="23" r="12" fill="#B20D1C"/></svg></button>
+        <button type="button" aria-label="Hats" aria-pressed="false" data-spur="hats" class="k schwarz"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#E9B949"/><circle cx="20" cy="20" r="5" fill="#B20D1C"/></svg></button>
+        <button type="button" aria-label="Claps" aria-pressed="false" data-spur="claps" class="k streifen"></button>
       </div>
+      <div class="spurnamen" aria-hidden="true"><span>Vocals</span><span>Beats</span><span>Chords</span><span>Hats</span><span>Claps</span></div>
+      <p class="mixtext"><b>Bau dir deinen eigenen Beat.</b> Tipp die Spuren an und misch sie, wie du willst.</p>
     </div>
 
     <div class="spalte">
@@ -171,8 +173,8 @@
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 
-<script src="app.js?v=6"></script>
-<script src="effekte.js?v=6"></script>
-<script src="musik.js?v=6"></script>
+<script src="app.js?v=7"></script>
+<script src="effekte.js?v=7"></script>
+<script src="musik.js?v=7"></script>
 </body>
 </html>

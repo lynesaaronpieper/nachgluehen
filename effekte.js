@@ -181,24 +181,6 @@
     bokeh.appendChild(s);
   }
 
-  /* ---------- Kacheln antippen ---------- */
-  const getippt = new Set();
-  let gefeiert = false;
-  const RUECK = ["26.12.", "House", "Wein", "Frei", "Hagen"];
-  document.querySelectorAll("#kacheln .k").forEach((k, i) => {
-    const vorn = document.createElement("span"); vorn.className = "vorn";
-    while (k.firstChild) vorn.appendChild(k.firstChild);
-    const hinten = document.createElement("span"); hinten.className = "hinten"; hinten.textContent = RUECK[i];
-    k.append(vorn, hinten);
-    k.addEventListener("click", () => {
-      k.classList.toggle("um");
-      const r = k.getBoundingClientRect();
-      funken(r.left + r.width / 2, r.top + r.height / 2, 18, 5);
-      getippt.add(i);
-      if (getippt.size === 5 && !gefeiert) { gefeiert = true; setTimeout(window.konfetti, 250); }
-    });
-  });
-
   /* ---------- Personen-Stepper ---------- */
   const minus = document.getElementById("minus"), plus = document.getElementById("plus");
   const anzeige = document.getElementById("personen-anzeige");
