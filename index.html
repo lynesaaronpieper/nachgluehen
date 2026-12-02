@@ -16,6 +16,7 @@
 </head>
 <body>
 <canvas id="schnee" aria-hidden="true"></canvas>
+<canvas id="funken" aria-hidden="true"></canvas>
 
 <main class="seite">
 
@@ -28,25 +29,36 @@
       <h1>Nachglühen</h1>
 
       <div class="platte-feld" aria-hidden="true">
-        <div class="platte"><div class="rillen"></div>
-          <div class="etikett">
-            <svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17.1l-5.9 3.3 1.4-6.6-5-4.5 6.7-.7z" fill="#E9B949"/></svg>
+        <div class="platte" id="platte">
+          <div class="scheibe">
+            <div class="rillen"></div>
+            <div class="etikett">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17.1l-5.9 3.3 1.4-6.6-5-4.5 6.7-.7z" fill="#E9B949"/></svg>
+            </div>
           </div>
         </div>
+        <span class="tipp" id="tipp">Dreh mich</span>
       </div>
 
-      <div class="kacheln" aria-hidden="true">
-        <div class="k schwarz"><svg viewBox="0 0 40 40"><path d="M20 4 L29 16 H24 L32 26 H25 L33 34 H7 L15 26 H8 L16 16 H11 Z" fill="#E9B949"/><rect x="18" y="34" width="4" height="4" fill="#E9B949"/></svg></div>
-        <div class="k gruen"><svg viewBox="0 0 40 40"><path d="M20 4l4.7 10.2 11.2 1.2-8.4 7.5 2.4 11L20 28.4l-9.9 5.5 2.4-11-8.4-7.5 11.2-1.2z" fill="#fff"/></svg></div>
-        <div class="k gold"><svg viewBox="0 0 40 40"><rect x="17" y="6" width="6" height="5" fill="#1A1A1A"/><circle cx="20" cy="23" r="12" fill="#B20D1C"/></svg></div>
-        <div class="k schwarz"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#E9B949"/><circle cx="20" cy="20" r="5" fill="#B20D1C"/></svg></div>
-        <div class="k streifen"></div>
+      <div class="kacheln" id="kacheln">
+        <button type="button" aria-label="Tannenbaum" class="k schwarz"><svg viewBox="0 0 40 40"><path d="M20 4 L29 16 H24 L32 26 H25 L33 34 H7 L15 26 H8 L16 16 H11 Z" fill="#E9B949"/><rect x="18" y="34" width="4" height="4" fill="#E9B949"/></svg></button>
+        <button type="button" aria-label="Stern" class="k gruen"><svg viewBox="0 0 40 40"><path d="M20 4l4.7 10.2 11.2 1.2-8.4 7.5 2.4 11L20 28.4l-9.9 5.5 2.4-11-8.4-7.5 11.2-1.2z" fill="#fff"/></svg></button>
+        <button type="button" aria-label="Christbaumkugel" class="k gold"><svg viewBox="0 0 40 40"><rect x="17" y="6" width="6" height="5" fill="#1A1A1A"/><circle cx="20" cy="23" r="12" fill="#B20D1C"/></svg></button>
+        <button type="button" aria-label="Schallplatte" class="k schwarz"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#E9B949"/><circle cx="20" cy="20" r="5" fill="#B20D1C"/></svg></button>
+        <button type="button" aria-label="Zuckerstange" class="k streifen"></button>
       </div>
     </div>
 
     <div class="spalte">
       <section class="fakten">
         <p class="wann">26.12. <span>·</span> 18.00 <span>·</span> Open&nbsp;End</p>
+        <div class="countdown" id="countdown" role="timer" aria-label="Countdown bis zum 26.12., 18 Uhr" hidden>
+          <div><b id="cd-t">0</b><span>Tage</span></div>
+          <div><b id="cd-h">0</b><span>Std</span></div>
+          <div><b id="cd-m">0</b><span>Min</span></div>
+          <div><b id="cd-s">0</b><span>Sek</span></div>
+        </div>
+        <p class="jetzt" id="jetzt" hidden>Es glüht gerade. Komm vorbei!</p>
         <dl>
           <div><dt>Wo</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Amici+e+Vino+Mittelstra%C3%9Fe+11+58095+Hagen" target="_blank" rel="noopener">Amici e Vino, Mittelstr. 11, Hagen</a></dd></div>
           <div><dt>Musik</dt><dd>House mit Lynes b2b Henry</dd></div>
@@ -67,16 +79,15 @@
           <label>E-Mail
             <input name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required>
           </label>
-          <label>Wie viele kommen mit dir zusammen?
-            <select name="personen">
-              <option value="1">Nur ich</option>
-              <option value="2">2 Personen</option>
-              <option value="3">3 Personen</option>
-              <option value="4">4 Personen</option>
-              <option value="5">5 Personen</option>
-              <option value="6">6 oder mehr</option>
-            </select>
-          </label>
+          <div class="feld">
+            <span id="personen-label">Wie viele seid ihr?</span>
+            <div class="stepper" role="group" aria-labelledby="personen-label">
+              <button type="button" id="minus" aria-label="Eine Person weniger" disabled>−</button>
+              <output id="personen-anzeige" aria-live="polite">Nur ich</output>
+              <button type="button" id="plus" aria-label="Eine Person mehr">+</button>
+              <input type="hidden" name="personen" value="1">
+            </div>
+          </div>
           <label class="haken">
             <input name="kuenftig" type="checkbox" value="ja">
             <span>Sagt mir Bescheid, wenn ihr das nächste Event macht.</span>
@@ -109,6 +120,8 @@
     </div>
   </div>
 
+  <div class="laufband" aria-hidden="true"><div class="spur"><span>House &amp; Wein · 26.12. · Eintritt frei · Open End · Amici e Vino · Lynes b2b Henry · </span><span>House &amp; Wein · 26.12. · Eintritt frei · Open End · Amici e Vino · Lynes b2b Henry · </span><span>House &amp; Wein · 26.12. · Eintritt frei · Open End · Amici e Vino · Lynes b2b Henry · </span><span>House &amp; Wein · 26.12. · Eintritt frei · Open End · Amici e Vino · Lynes b2b Henry · </span></div></div>
+
   <div class="mehr">
     <section class="block">
       <h2>Der Abend</h2>
@@ -138,5 +151,6 @@
 </main>
 
 <script src="app.js"></script>
+<script src="effekte.js"></script>
 </body>
 </html>

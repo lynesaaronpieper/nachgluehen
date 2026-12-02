@@ -16,6 +16,9 @@ const ZAEHLER_AB = 25;
   const ctx = c.getContext("2d");
   const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let flocken = [];
+  let zeiger = null;
+  addEventListener("pointermove", (e) => { zeiger = { x: e.clientX, y: e.clientY }; });
+  addEventListener("pointerout", () => { zeiger = null; });
   function groesse() {
     const d = window.devicePixelRatio || 1;
     c.width = innerWidth * d;
@@ -44,6 +47,10 @@ const ZAEHLER_AB = 25;
       f.y += f.v;
       f.w += 0.01;
       f.x += Math.sin(f.w) * 0.25;
+      if (zeiger) { // Flocken weichen dem Finger / der Maus aus
+        const dx = f.x - zeiger.x, dy = f.y - zeiger.y, d2 = dx * dx + dy * dy;
+        if (d2 < 10000 && d2 > 1) { const k = ((1 - d2 / 10000) * 2.5) / Math.sqrt(d2); f.x += dx * k; f.y += dy * k; }
+      }
       if (f.y > innerHeight + 4) { f.y = -4; f.x = Math.random() * innerWidth; }
     }
     malen();
@@ -128,6 +135,7 @@ function fertig(name) {
   danke.hidden = false;
   document.getElementById("anmeldung").scrollIntoView({ behavior: "smooth", block: "start" });
   baueStory(name.split(" ")[0]);
+  if (window.konfetti) setTimeout(window.konfetti, 350);
 }
 
 /* ---------- Kalender (.ics) ---------- */
