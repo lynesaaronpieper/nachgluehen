@@ -79,7 +79,8 @@
   const platte = document.getElementById("platte");
   const scheibe = platte.querySelector(".scheibe");
   const tipp = document.getElementById("tipp");
-  const BASIS = ruhig ? 0 : 50; // Grad pro Sekunde
+  let BASIS = ruhig ? 0 : 14; // Grad pro Sekunde, mit Musik schneller
+  window.plattenTempo = (an) => { BASIS = an ? 198 : (ruhig ? 0 : 14); };
   let winkel = 0, v = BASIS, zieht = false, letzterW = 0, letzteZ = 0, zuletzt = 0;
   const zeigerWinkel = (e) => {
     const r = platte.getBoundingClientRect();
@@ -100,7 +101,7 @@
     winkel += d;
     v = v * 0.6 + (d / dt) * 0.4;
     letzterW = w; letzteZ = z;
-    if (Math.abs(v) > 500 && Math.random() < 0.35) funken(e.clientX, e.clientY, 3, 3);
+    
   });
   const los = () => { zieht = false; platte.classList.remove("greift"); };
   platte.addEventListener("pointerup", los);
@@ -131,9 +132,9 @@
   });
   function kippe(t) {
     if (ruhig) { buehne.style.transform = "rotateX(16deg)"; return; }
-    if (!hatZeiger && !hatNeigung) { zy = Math.sin(t / 2100) * 0.75; zx = Math.cos(t / 2900) * 0.5; }
+    if (!hatZeiger && !hatNeigung) { zy = Math.sin(t / 3600) * 0.6; zx = Math.cos(t / 4700) * 0.4; }
     ax += (zx - ax) * 0.06; ay += (zy - ay) * 0.06;
-    buehne.style.transform = "rotateX(" + (16 - ax * 9).toFixed(2) + "deg) rotateY(" + (ay * 16).toFixed(2) + "deg)";
+    buehne.style.transform = "rotateX(" + (16 - ax * 5).toFixed(2) + "deg) rotateY(" + (ay * 8).toFixed(2) + "deg)";
     wurzel.style.setProperty("--px", ay.toFixed(3)); wurzel.style.setProperty("--py", ax.toFixed(3));
   }
   requestAnimationFrame(dreh);
@@ -174,7 +175,7 @@
   /* Bokeh-Lichter im Hintergrund */
   const bokeh = document.getElementById("bokeh");
   for (let i = 0; i < 9; i++) {
-    const s = document.createElement("i"), g = 90 + Math.random() * 220;
+    const s = document.createElement("i"), g = 140 + Math.random() * 220;
     s.style.cssText = "width:" + g + "px;height:" + g + "px;left:" + (Math.random() * 100) + "%;top:" + (Math.random() * 100) + "%;--t:" + (0.3 + Math.random() * 0.9).toFixed(2) +
       ";background:" + (i % 3 ? "rgba(255,196,92,0.20)" : "rgba(255,255,255,0.12)") + ";animation-duration:" + (14 + Math.random() * 14).toFixed(0) + "s;animation-delay:-" + (Math.random() * 10).toFixed(1) + "s";
     bokeh.appendChild(s);

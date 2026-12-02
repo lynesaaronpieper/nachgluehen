@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://lynesaaronpieper.github.io/nachgluehen/img/vorschau.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div class="bokeh" id="bokeh" aria-hidden="true"></div>
@@ -162,7 +162,17 @@
   </footer>
 </main>
 
-<script src="app.js?v=4"></script>
-<script src="effekte.js?v=4"></script>
+<button type="button" class="spieler" id="musik" aria-pressed="false">
+  <span class="sp-icon" aria-hidden="true">
+    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+  </span>
+  <span class="sp-text" id="musik-text">House an</span>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<script src="app.js?v=5"></script>
+<script src="effekte.js?v=5"></script>
+<script src="musik.js?v=5"></script>
 </body>
 </html>

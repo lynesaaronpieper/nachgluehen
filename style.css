@@ -497,3 +497,115 @@ input[aria-invalid="true"] { border-color: #FF6B6B; background: #FFF0F0; }
 .mehr .block:nth-child(2) h2 { color: var(--rot); }
 .mehr .block:nth-child(2) .ort a { color: var(--rot); }
 .mehr .block h2 { font-size: 38px; }
+
+/* =========================================================
+   Liquid Glass – ruhig, rund, durchscheinend
+   ========================================================= */
+:root {
+  --glas: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.07) 45%, rgba(255,255,255,0.12));
+  --glas-kante: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.10), inset 1px 0 0 rgba(255,255,255,0.12);
+  --glas-schatten: 0 24px 60px rgba(30,0,6,0.38);
+  --unschaerfe: blur(26px) saturate(115%) brightness(0.92);
+}
+body { padding-bottom: 96px; }
+.glasflaeche, .karte, .mehr .block:nth-child(1), .mehr .block:nth-child(2), .countdown > div, .label, .dj, .spieler, .tipp {
+  background: var(--glas); color: var(--weiss);
+  -webkit-backdrop-filter: var(--unschaerfe); backdrop-filter: var(--unschaerfe);
+  border: 1px solid rgba(255,255,255,0.28); border-image: none;
+  box-shadow: var(--glas-kante), var(--glas-schatten);
+}
+
+/* Ruhe */
+.laufband { display: none; }
+.bewegt h1 { animation: none; }
+h1 { text-shadow: 0 8px 30px rgba(40,0,5,0.45), 0 0 46px rgba(255,190,110,0.35); letter-spacing: 0; }
+.bewegt h1 span:hover { color: inherit; transform: none; }
+.bewegt .tipp { animation: none; }
+.kette i { animation-duration: 5s; }
+.kugel { animation-duration: 10s !important; }
+.bokeh i { filter: blur(40px); animation-duration: 34s !important; }
+.ablauf li:hover { padding-left: 0; background: none; }
+
+/* Kopf */
+.label { border-radius: 999px; padding: 9px 16px 7px; font-weight: 600; }
+.platte-feld { border-radius: 32px; box-shadow: var(--glas-kante), 0 30px 70px rgba(30,0,6,0.45); background: radial-gradient(circle at 50% 36%, #1F8A57 0%, #0E4B30 55%, #072b1b 100%); }
+.tipp { border-radius: 999px; padding: 8px 14px 6px; font-weight: 600; right: 16px; bottom: 16px; }
+.arm { transform-origin: 74% 14%; transform: translateZ(74px) rotate(-24deg); transition: transform 0.9s cubic-bezier(.3,1,.3,1); }
+.musik-an .arm { transform: translateZ(74px) rotate(0deg); }
+
+/* Kacheln wie App-Symbole */
+.kacheln { gap: 10px; margin-top: 14px; }
+.k { border-radius: 26%; box-shadow: var(--glas-kante), 0 12px 26px rgba(30,0,6,0.35); }
+.k .vorn, .k .hinten { border-radius: inherit; }
+.k.streifen { overflow: hidden; }
+.k:hover { transform: translateY(-4px); }
+.k.um:hover { transform: translateY(-4px) rotateY(180deg); }
+
+/* Fakten */
+.wann { font-weight: 300; }
+.countdown > div { border-radius: 20px; padding: 14px 6px 10px; }
+.countdown b { color: var(--weiss); text-shadow: none; font-weight: 700; }
+.fakten dl { border-top-color: rgba(255,255,255,0.22); }
+.fakten dl > div { border-bottom-color: rgba(255,255,255,0.22); }
+
+/* Anmeldung */
+.karte { border-radius: 32px; padding: 28px 22px 26px; }
+.karte h2, .mehr .block:nth-child(2) h2 { color: var(--weiss); }
+.karte > div > p, .story-text p, .klein-hinweis, .haken { color: rgba(255,255,255,0.86); }
+.karte a, .mehr .block:nth-child(2) .ort a { color: var(--weiss); }
+h2, .mehr .block h2 { font-size: 30px; font-weight: 700; letter-spacing: 0.01em; }
+input[type="text"], input[type="email"] {
+  background: rgba(255,255,255,0.14); color: var(--weiss);
+  border: 1px solid rgba(255,255,255,0.3); border-radius: 16px; padding: 13px 16px 11px;
+  box-shadow: inset 0 1px 2px rgba(30,0,6,0.25);
+}
+input::placeholder { color: rgba(255,255,255,0.6); }
+input[type="text"]:focus, input[type="email"]:focus { border-color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.2); }
+input[aria-invalid="true"] { border-color: var(--gold); background: rgba(233,185,73,0.18); }
+.fehler { border-radius: 14px; }
+.haken input { accent-color: var(--weiss); border-radius: 6px; }
+.stepper { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 4px; grid-template-columns: 44px 1fr 44px; }
+.stepper button { background: rgba(255,255,255,0.9); color: var(--schwarz); border-radius: 50%; min-height: 44px; box-shadow: none; }
+.stepper button:hover { background: #fff; }
+.stepper output { color: var(--weiss); }
+#absenden, .story-text button {
+  background: var(--weiss); color: var(--rot); border-radius: 999px; font-weight: 700;
+  box-shadow: inset 0 -2px 0 rgba(178,13,28,0.12), 0 12px 26px rgba(30,0,6,0.35);
+}
+#absenden:hover, .story-text button:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 16px 30px rgba(30,0,6,0.4); }
+#absenden:active { transform: scale(0.98); box-shadow: 0 6px 14px rgba(30,0,6,0.3); }
+.story-box img { border-radius: 14px; }
+.zaehler { border-radius: 999px; }
+
+/* Inhaltsblöcke */
+.mehr .block:nth-child(1), .mehr .block:nth-child(2) { border-radius: 32px; }
+.ablauf, .ablauf li { border-color: rgba(255,255,255,0.22); }
+.ablauf b { color: var(--weiss); font-weight: 700; }
+.dj { border-radius: 22px; }
+.dj span { color: rgba(255,255,255,0.8); }
+.dj::after { color: var(--weiss); }
+.dj.kipp:hover, .dj.ein.da.kipp:hover { box-shadow: var(--glas-kante), 0 26px 50px rgba(30,0,6,0.45); }
+.fakten dt { color: rgba(255,255,255,0.75); }
+
+/* Musik-Knopf */
+.spieler {
+  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 6;
+  display: flex; align-items: center; gap: 12px;
+  border-radius: 999px; padding: 8px 20px 8px 8px; min-height: 0;
+  font-size: 16px; font-weight: 600; letter-spacing: 0.02em; text-transform: none;
+  transition: transform 0.2s, background 0.3s;
+}
+.spieler:hover { background: var(--glas); transform: translateX(-50%) scale(1.03); }
+.spieler:active { transform: translateX(-50%) scale(0.97); }
+.sp-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--weiss); color: var(--rot); display: grid; place-items: center; flex: none; }
+.sp-icon svg { width: 22px; height: 22px; }
+.i-pause, .musik-an .i-play { display: none; }
+.musik-an .i-pause { display: block; }
+.sp-text { padding-top: 3px; white-space: nowrap; }
+.eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+.eq i { width: 3px; height: 4px; border-radius: 2px; background: var(--weiss); opacity: 0.6; }
+.musik-an .eq i { opacity: 1; animation: eq 0.49s ease-in-out infinite alternate; }
+.musik-an .eq i:nth-child(2) { animation-delay: -0.2s; } .musik-an .eq i:nth-child(3) { animation-delay: -0.35s; } .musik-an .eq i:nth-child(4) { animation-delay: -0.1s; }
+@keyframes eq { from { height: 4px; } to { height: 18px; } }
+@media (prefers-reduced-motion: reduce) { .musik-an .eq i { animation: none; height: 12px; } }
+.dj span { font-size: 13px; overflow-wrap: normal; white-space: nowrap; } .dj { padding: 18px 14px 14px; }

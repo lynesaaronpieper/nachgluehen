@@ -24,7 +24,7 @@ const ZAEHLER_AB = 25;
     c.width = innerWidth * d;
     c.height = innerHeight * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    const n = Math.round((innerWidth * innerHeight) / 16000);
+    const n = Math.round((innerWidth * innerHeight) / 30000);
     flocken = Array.from({ length: n }, () => ({ r: 0, v: 0,
       x: Math.random() * innerWidth,
       y: Math.random() * innerHeight,
