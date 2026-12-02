@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachglühen · 26.12. · Amici e Vino Hagen</title>
+<meta name="description" content="Zweiter Weihnachtstag, House &amp; Wein: Nachglühen mit Lynes b2b Henry im Amici e Vino, Hagen. 26.12. ab 18 Uhr, open end, Eintritt frei. Jetzt kurz anmelden.">
+<meta name="theme-color" content="#B20D1C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nachglühen · 26.12. · Amici e Vino">
+<meta property="og:description" content="House &amp; Wein am zweiten Weihnachtstag. Ab 18 Uhr, open end, Eintritt frei. Kurz anmelden und mitglühen.">
+<meta property="og:image" content="https://lynesaaronpieper.github.io/nachgluehen/img/vorschau.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="schnee" aria-hidden="true"></canvas>
+
+<main class="seite">
+
+  <div class="hero">
+    <div class="poster">
+      <div class="label">
+        <span>Zweiter Weihnachtstag · House &amp; Wein</span>
+        <span class="punkte" aria-hidden="true"><i class="gold"></i><i class="gruen"></i></span>
+      </div>
+      <h1>Nachglühen</h1>
+
+      <div class="platte-feld" aria-hidden="true">
+        <div class="platte"><div class="rillen"></div>
+          <div class="etikett">
+            <svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17.1l-5.9 3.3 1.4-6.6-5-4.5 6.7-.7z" fill="#E9B949"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="kacheln" aria-hidden="true">
+        <div class="k schwarz"><svg viewBox="0 0 40 40"><path d="M20 4 L29 16 H24 L32 26 H25 L33 34 H7 L15 26 H8 L16 16 H11 Z" fill="#E9B949"/><rect x="18" y="34" width="4" height="4" fill="#E9B949"/></svg></div>
+        <div class="k gruen"><svg viewBox="0 0 40 40"><path d="M20 4l4.7 10.2 11.2 1.2-8.4 7.5 2.4 11L20 28.4l-9.9 5.5 2.4-11-8.4-7.5 11.2-1.2z" fill="#fff"/></svg></div>
+        <div class="k gold"><svg viewBox="0 0 40 40"><rect x="17" y="6" width="6" height="5" fill="#1A1A1A"/><circle cx="20" cy="23" r="12" fill="#B20D1C"/></svg></div>
+        <div class="k schwarz"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#E9B949"/><circle cx="20" cy="20" r="5" fill="#B20D1C"/></svg></div>
+        <div class="k streifen"></div>
+      </div>
+    </div>
+
+    <div class="spalte">
+      <section class="fakten">
+        <p class="wann">26.12. <span>·</span> 18.00 <span>·</span> Open&nbsp;End</p>
+        <dl>
+          <div><dt>Wo</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Amici+e+Vino+Mittelstra%C3%9Fe+11+58095+Hagen" target="_blank" rel="noopener">Amici e Vino, Mittelstr. 11, Hagen</a></dd></div>
+          <div><dt>Musik</dt><dd>House mit Lynes b2b Henry</dd></div>
+          <div><dt>Eintritt</dt><dd>frei, nur kurz anmelden</dd></div>
+        </dl>
+      </section>
+
+    <section id="anmeldung" class="karte">
+      <div id="formular-bereich">
+        <h2>Glühst du mit?</h2>
+        <p>Der Eintritt ist frei. Damit wir genug Wein kaltstellen, melde dich kurz an.</p>
+        <p id="zaehler" class="zaehler" hidden></p>
+  
+        <form id="formular" novalidate>
+          <label>Name
+            <input name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname" required>
+          </label>
+          <label>E-Mail
+            <input name="email" type="email" autocomplete="email" placeholder="du@beispiel.de" required>
+          </label>
+          <label>Wie viele kommen mit dir zusammen?
+            <select name="personen">
+              <option value="1">Nur ich</option>
+              <option value="2">2 Personen</option>
+              <option value="3">3 Personen</option>
+              <option value="4">4 Personen</option>
+              <option value="5">5 Personen</option>
+              <option value="6">6 oder mehr</option>
+            </select>
+          </label>
+          <label class="haken">
+            <input name="kuenftig" type="checkbox" value="ja">
+            <span>Sagt mir Bescheid, wenn ihr das nächste Event macht.</span>
+          </label>
+          <label class="haken">
+            <input name="datenschutz" type="checkbox" value="ja" required>
+            <span>Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzhinweise</a> gelesen und bin einverstanden, dass meine Angaben für die Planung des Abends gespeichert werden.</span>
+          </label>
+          <!-- Falle für Spam-Bots: bleibt für Menschen unsichtbar und leer -->
+          <div class="falle" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <p id="fehler" class="fehler" role="alert" hidden></p>
+          <button type="submit" id="absenden">Ich glühe mit</button>
+        </form>
+      </div>
+  
+      <div id="danke" hidden>
+        <h2>Du glühst mit!</h2>
+        <p>Schön, dass du dabei bist. Am 26.12. ab 18 Uhr im Amici e Vino, wir freuen uns auf dich.</p>
+        <div class="story-box">
+          <img id="story-vorschau" alt="Story-Bild: Ich bin dabei, Nachglühen am 26.12. im Amici e Vino">
+          <div class="story-text">
+            <h3>Teil’s in deiner Story</h3>
+            <p>Lade das Bild runter, poste es als Story und markier <b>@lynespr</b>, <b>@_.henrymorgan._</b> und <b>@amici_e_vino</b>. Wir teilen eure Storys.</p>
+            <button type="button" id="story-teilen">Story-Bild holen</button>
+          </div>
+        </div>
+        <p class="klein-hinweis">Termin speichern: <a id="kalender" href="#">In den Kalender eintragen</a></p>
+      </div>
+    </section>
+    </div>
+  </div>
+
+  <div class="mehr">
+    <section class="block">
+      <h2>Der Abend</h2>
+      <p>Die Geschenke sind ausgepackt, die Familie ist durch. Am zweiten Weihnachtstag starten wir entspannt mit einem Glas Wein, später wird aus dem Glühen eine richtige Party.</p>
+      <ol class="ablauf">
+        <li><b>18 Uhr</b><span>Türen auf, Wein auf</span></li>
+        <li><b>ca. 20 Uhr</b><span>Lynes &amp; Henry legen im Wechsel House auf</span></li>
+        <li><b>Open End</b><span>bis die Glut ausgeht</span></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2>Line-up</h2>
+      <div class="djs">
+        <a class="dj" href="https://www.instagram.com/lynespr/" target="_blank" rel="noopener"><b>Lynes</b><span>@lynespr</span></a>
+        <a class="dj" href="https://www.instagram.com/_.henrymorgan._/" target="_blank" rel="noopener"><b>Henry</b><span>@_.henrymorgan._</span></a>
+      </div>
+      <p class="ort">Gastgeber: <a href="https://www.instagram.com/amici_e_vino/" target="_blank" rel="noopener">Amici e Vino</a>, Mittelstraße 11, 58095 Hagen</p>
+    </section>
+  </div>
+
+
+  <footer class="fuss">
+    <p>Ein Abend von Lynes &amp; Henry im Amici e Vino</p>
+    <p><a href="datenschutz.html">Datenschutz</a> · <a href="datenschutz.html#impressum">Impressum</a></p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
