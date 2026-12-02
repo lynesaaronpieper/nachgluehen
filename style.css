@@ -467,3 +467,33 @@ h1 {
 }
 .laufband { box-shadow: 0 16px 34px rgba(30,0,4,0.5); position: relative; z-index: 1; }
 @media (min-width: 900px) { .seite { padding-top: 96px; } .mehr .block { padding: 32px 28px 28px; } }
+
+/* =========================================================
+   Flyer-Farben statt Creme und Milchglas
+   ========================================================= */
+.karte { background: #121212; color: var(--weiss); box-shadow: 0 34px 70px rgba(20,0,3,0.65), 0 0 0 1px rgba(233,185,73,0.35); }
+.karte h2 { color: var(--gold); }
+.karte > div > p { color: #D8D2CC; }
+.karte a { color: var(--gold); }
+input[type="text"], input[type="email"] { background: #FFFFFF; border: 2px solid transparent; }
+input[type="text"]:focus, input[type="email"]:focus { border-color: var(--gold); }
+input[aria-invalid="true"] { border-color: #FF6B6B; background: #FFF0F0; }
+.haken { color: #E6E0DA; }
+.haken input { accent-color: var(--gold); }
+.fehler { background: var(--gold); color: var(--schwarz); }
+.stepper { border: 0; }
+.stepper button { background: var(--gold); color: var(--schwarz); box-shadow: inset 0 -4px 0 rgba(0,0,0,0.18); }
+.stepper button:hover { background: #F3C962; }
+.stepper output { color: var(--schwarz); }
+#absenden { background: var(--rot); box-shadow: 0 6px 0 #5E060E, 0 14px 22px rgba(0,0,0,0.4); }
+.story-text p { color: #D8D2CC; }
+.story-text button { background: var(--gold); color: var(--schwarz); }
+.story-text button:hover { background: #F3C962; }
+.klein-hinweis { color: #D8D2CC; }
+
+.mehr .block { -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: 0 26px 56px rgba(20,0,3,0.55); }
+.mehr .block:nth-child(1) { background: var(--gruen); }
+.mehr .block:nth-child(2) { background: var(--weiss); color: var(--schwarz); }
+.mehr .block:nth-child(2) h2 { color: var(--rot); }
+.mehr .block:nth-child(2) .ort a { color: var(--rot); }
+.mehr .block h2 { font-size: 38px; }
