@@ -112,16 +112,85 @@
       winkel += v * dt;
     }
     scheibe.style.transform = "rotate(" + winkel.toFixed(2) + "deg)";
+    kippe(t);
     requestAnimationFrame(dreh);
   }
+  /* 3D-Bühne: kippt mit Maus, Handy-Neigung oder schwingt von selbst */
+  const buehne = document.getElementById("buehne");
+  const wurzel = document.documentElement;
+  const maus = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let zx = 0, zy = 0, ax = 0, ay = 0, hatZeiger = false, hatNeigung = false;
+  if (maus) addEventListener("pointermove", (e) => {
+    hatZeiger = true;
+    zy = (e.clientX / innerWidth - 0.5) * 2; zx = (e.clientY / innerHeight - 0.5) * 2;
+  });
+  addEventListener("deviceorientation", (e) => {
+    if (e.gamma == null || e.beta == null) return;
+    hatNeigung = true;
+    zy = Math.max(-1, Math.min(1, e.gamma / 28)); zx = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+  });
+  function kippe(t) {
+    if (ruhig) { buehne.style.transform = "rotateX(16deg)"; return; }
+    if (!hatZeiger && !hatNeigung) { zy = Math.sin(t / 2100) * 0.75; zx = Math.cos(t / 2900) * 0.5; }
+    ax += (zx - ax) * 0.06; ay += (zy - ay) * 0.06;
+    buehne.style.transform = "rotateX(" + (16 - ax * 9).toFixed(2) + "deg) rotateY(" + (ay * 16).toFixed(2) + "deg)";
+    wurzel.style.setProperty("--px", ay.toFixed(3)); wurzel.style.setProperty("--py", ax.toFixed(3));
+  }
   requestAnimationFrame(dreh);
+
+  /* Karten kippen unter der Maus */
+  if (maus && !ruhig) document.querySelectorAll(".dj, .countdown > div").forEach((el) => {
+    el.classList.add("kipp");
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--ry", ((x - 0.5) * 22).toFixed(1) + "deg");
+      el.style.setProperty("--rx", ((0.5 - y) * 22).toFixed(1) + "deg");
+      el.style.setProperty("--gx", (x * 100).toFixed(0) + "%"); el.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
+    });
+    el.addEventListener("pointerleave", () => { el.style.setProperty("--ry", "0deg"); el.style.setProperty("--rx", "0deg"); });
+  });
+
+  /* Lichterkette */
+  const kette = document.getElementById("kette");
+  function baueKette() {
+    const b = innerWidth, bogen = b < 600 ? 130 : 190, n = Math.ceil(b / bogen), bw = b / n, tief = 30;
+    let pfad = "M0 6", lichter = "";
+    const LF = ["#FFD77A", "#FFFFFF", "#7CE0A6", "#FFD77A", "#FF9A8A"];
+    let z = 0;
+    for (let i = 0; i < n; i++) {
+      const x0 = i * bw;
+      pfad += " Q" + (x0 + bw / 2) + " " + (6 + tief * 2) + " " + (x0 + bw) + " 6";
+      for (const p of [0.2, 0.5, 0.8]) {
+        const y = 6 + 2 * (1 - p) * p * tief * 2, f = LF[z % LF.length];
+        lichter += '<i style="left:' + (x0 + bw * p).toFixed(1) + "px;top:" + y.toFixed(1) + "px;--f:" + f + ";animation-delay:" + ((z * 0.37) % 2.4).toFixed(2) + 's"></i>';
+        z++;
+      }
+    }
+    kette.innerHTML = '<svg width="' + b + '" height="80"><path d="' + pfad + '" fill="none" stroke="#1A1A1A" stroke-width="2"/></svg>' + lichter;
+  }
+  baueKette(); addEventListener("resize", baueKette);
+
+  /* Bokeh-Lichter im Hintergrund */
+  const bokeh = document.getElementById("bokeh");
+  for (let i = 0; i < 9; i++) {
+    const s = document.createElement("i"), g = 90 + Math.random() * 220;
+    s.style.cssText = "width:" + g + "px;height:" + g + "px;left:" + (Math.random() * 100) + "%;top:" + (Math.random() * 100) + "%;--t:" + (0.3 + Math.random() * 0.9).toFixed(2) +
+      ";background:" + (i % 3 ? "rgba(255,196,92,0.20)" : "rgba(255,255,255,0.12)") + ";animation-duration:" + (14 + Math.random() * 14).toFixed(0) + "s;animation-delay:-" + (Math.random() * 10).toFixed(1) + "s";
+    bokeh.appendChild(s);
+  }
 
   /* ---------- Kacheln antippen ---------- */
   const getippt = new Set();
   let gefeiert = false;
+  const RUECK = ["26.12.", "House", "Wein", "Frei", "Hagen"];
   document.querySelectorAll("#kacheln .k").forEach((k, i) => {
+    const vorn = document.createElement("span"); vorn.className = "vorn";
+    while (k.firstChild) vorn.appendChild(k.firstChild);
+    const hinten = document.createElement("span"); hinten.className = "hinten"; hinten.textContent = RUECK[i];
+    k.append(vorn, hinten);
     k.addEventListener("click", () => {
-      k.classList.remove("hit"); void k.offsetWidth; k.classList.add("hit");
+      k.classList.toggle("um");
       const r = k.getBoundingClientRect();
       funken(r.left + r.width / 2, r.top + r.height / 2, 18, 5);
       getippt.add(i);

@@ -12,10 +12,13 @@
 <meta property="og:image" content="https://lynesaaronpieper.github.io/nachgluehen/img/vorschau.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+<div class="bokeh" id="bokeh" aria-hidden="true"></div>
 <canvas id="schnee" aria-hidden="true"></canvas>
+<div class="kette" id="kette" aria-hidden="true"></div>
+<div class="kugeln" aria-hidden="true"><i class="kugel k1"></i><i class="kugel k2"></i><i class="kugel k3"></i><i class="kugel k4"></i></div>
 <canvas id="funken" aria-hidden="true"></canvas>
 
 <main class="seite">
@@ -29,13 +32,22 @@
       <h1>Nachglühen</h1>
 
       <div class="platte-feld" aria-hidden="true">
-        <div class="platte" id="platte">
-          <div class="scheibe">
-            <div class="rillen"></div>
-            <div class="etikett">
-              <svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17.1l-5.9 3.3 1.4-6.6-5-4.5 6.7-.7z" fill="#E9B949"/></svg>
+        <div class="buehne" id="buehne">
+          <div class="schatten"></div>
+          <div class="platte" id="platte">
+            <div class="scheibe">
+              <div class="rillen"></div>
+              <div class="etikett">
+                <svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17.1l-5.9 3.3 1.4-6.6-5-4.5 6.7-.7z" fill="#E9B949"/></svg>
+              </div>
             </div>
           </div>
+          <svg class="arm" viewBox="0 0 100 170" aria-hidden="true">
+            <line x1="74" y1="24" x2="30" y2="128" stroke="#0b0b0b" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round" transform="translate(4 6)"/>
+            <line x1="74" y1="24" x2="30" y2="128" stroke="#F2F2F2" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="74" cy="24" r="17" fill="#1A1A1A"/><circle cx="74" cy="24" r="10" fill="#E9B949"/><circle cx="74" cy="24" r="3.5" fill="#1A1A1A"/>
+            <g transform="rotate(23 30 128)"><rect x="19" y="118" width="22" height="34" rx="3" fill="#1A1A1A"/><rect x="19" y="118" width="22" height="7" fill="#E9B949"/></g>
+          </svg>
         </div>
         <span class="tipp" id="tipp">Dreh mich</span>
       </div>
@@ -150,7 +162,7 @@
   </footer>
 </main>
 
-<script src="app.js"></script>
-<script src="effekte.js"></script>
+<script src="app.js?v=3"></script>
+<script src="effekte.js?v=3"></script>
 </body>
 </html>

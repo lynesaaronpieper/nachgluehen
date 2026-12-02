@@ -25,18 +25,19 @@ const ZAEHLER_AB = 25;
     c.height = innerHeight * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
     const n = Math.round((innerWidth * innerHeight) / 16000);
-    flocken = Array.from({ length: n }, () => ({
+    flocken = Array.from({ length: n }, () => ({ r: 0, v: 0,
       x: Math.random() * innerWidth,
       y: Math.random() * innerHeight,
-      r: Math.random() * 1.8 + 0.6,
-      v: Math.random() * 0.4 + 0.15,
+      z: Math.random(),
       w: Math.random() * Math.PI * 2,
     }));
   }
   function malen() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    ctx.fillStyle = "rgba(255,255,255,0.85)";
     for (const f of flocken) {
+      // Tiefe: nahe Flocken sind groß, schnell und weich, ferne klein und langsam
+      if (!f.r) { const nah = f.z > 0.9; f.r = nah ? 5 + Math.random() * 5 : 0.6 + f.z * 2.4; f.v = nah ? 1.1 : 0.15 + f.z * 0.6; f.a = nah ? 0.22 : 0.35 + f.z * 0.6; }
+      ctx.fillStyle = "rgba(255,255,255," + f.a + ")";
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
