@@ -77,27 +77,23 @@ function bestaetigung_(name, email, personen) {
     // in zwei Hüllen mit Mischmodus (bleibt weiß). Die Regeln "u + .body" greifen nur in Gmail.
     const fl = (f) => "background-color:" + f + ";background-image:linear-gradient(" + f + "," + f + ");";
     const w = (innen) => '<div class="gs"><div class="gd">' + innen + "</div></div>";
-    const zeile = (l, wert) => '<tr><td style="padding:11px 0;border-top:1px solid #D4606A;color:#FFFFFF;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;width:86px;vertical-align:top;line-height:24px">' + l +
-      '</td><td style="padding:11px 0;border-top:1px solid #D4606A;color:#FFFFFF;font-size:16px;line-height:24px">' + wert + "</td></tr>";
+    const zeile = (l, wert) => '<tr><td style="padding:11px 0;border-top:1px solid #C4525C;color:#FFFFFF;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;width:86px;vertical-align:top;line-height:24px">' + l +
+      '</td><td style="padding:11px 0;border-top:1px solid #C4525C;color:#FFFFFF;font-size:16px;line-height:24px">' + wert + "</td></tr>";
     const kachel = (f) => '<td style="padding:0 4px"><div style="' + fl(f) + 'width:46px;height:46px;border-radius:13px;font-size:1px;line-height:1px">&nbsp;</div></td>';
     const karte = "https://www.google.com/maps/search/?api=1&query=Amici+e+Vino+Mittelstra%C3%9Fe+11+58095+Hagen";
     const html =
       '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">' +
       "<style>u + .body .gs{background:#000;mix-blend-mode:screen;}u + .body .gd{background:#000;mix-blend-mode:difference;}a{color:#FFFFFF;}</style></head>" +
-      '<body class="body" style="margin:0;padding:0;' + fl("#B20D1C") + '">' +
-      '<div style="' + fl("#B20D1C") + 'padding:32px 14px;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#FFFFFF">' +
-      '<div style="max-width:480px;margin:0 auto">' +
-      '<div style="text-align:center">' +
-      '<div style="display:inline-block;' + fl("#C63540") + 'border-radius:999px;padding:8px 16px">' + w('<div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#FFFFFF">Zweiter Weihnachtstag · House &amp; Wein</div>') + "</div>" +
-      w('<div style="font-size:42px;line-height:1.05;font-weight:900;letter-spacing:1px;color:#FFFFFF;padding:16px 0 18px">NACHGLÜHEN</div>') +
-      '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 24px"><tr>' +
-      kachel("#1A1A1A") + kachel("#0E4B30") + kachel("#E9B949") + kachel("#1A1A1A") + kachel("#0E4B30") +
-      "</tr></table></div>" +
-      '<div style="' + fl("#C02531") + 'border-radius:28px;padding:26px 22px">' + w(
+      '<body class="body" style="margin:0;padding:0">' +
+      '<div style="padding:16px 8px;font-family:-apple-system,Helvetica,Arial,sans-serif">' +
+      '<div style="max-width:520px;margin:0 auto;' + fl("#7A0812") + 'border-radius:32px;overflow:hidden;color:#FFFFFF">' +
+      '<img src="' + SEITE + 'img/mail-kopf.jpg" width="520" alt="Nachglühen · Zweiter Weihnachtstag · House &amp; Wein" style="display:block;width:100%;max-width:520px;height:auto;border:0">' +
+      '<div style="padding:6px 16px 28px">' +
+      '<div style="' + fl("#A31723") + 'border-radius:26px;padding:24px 20px">' + w(
         '<div style="font-size:16px;line-height:1.5;color:#FFFFFF">' +
         '<p style="margin:0 0 6px;color:#FFFFFF">Hi ' + vorname + ",</p>" +
         '<p style="margin:0 0 20px;color:#FFFFFF"><b style="font-size:20px">' + wer + "</b><br>Schön, dass du dabei bist!</p>" +
-        '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border-bottom:1px solid #D4606A">' +
+        '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border-bottom:1px solid #C4525C">' +
         zeile("Wann", "<b>26.12. · ab 18 Uhr · Open End</b>") +
         zeile("Wo", 'Amici e Vino<br><a href="' + karte + '" style="color:#FFFFFF;text-decoration:underline">Mittelstr. 11, 58095 Hagen</a>') +
         zeile("Ablauf", "ab 18 Uhr Wein, ab ca. 20 Uhr House") +
@@ -106,7 +102,7 @@ function bestaetigung_(name, email, personen) {
         "</div>") + "</div>" +
       w('<p style="margin:0;padding:22px 8px 0;font-size:16px;line-height:1.5;color:#FFFFFF">Bis dahin!<br><b>Lynes &amp; Henry</b></p>' +
         '<p style="margin:0;padding:14px 8px 0;font-size:13px;line-height:1.5;color:#FFFFFF">Du kannst doch nicht? Antworte einfach auf diese Mail, dann streichen wir dich.</p>') +
-      "</div></div></body></html>";
+      "</div></div></div></body></html>";
     MailApp.sendEmail({ to: email, subject: "Du glühst mit! Nachglühen am 26.12.", body: text, htmlBody: html, name: "Nachglühen · Lynes & Henry" });
   } catch (err) {
     console.error("Bestätigungs-Mail fehlgeschlagen: " + err);
