@@ -2,6 +2,7 @@
  * Nachglühen – Anmeldungen ins Google Sheet
  * In das Sheet über Erweiterungen > Apps Script einfügen und als Web-App bereitstellen.
  */
+const VERSION = "2026-12-03 d"; // steht nach einer Anmeldung in Spalte G, so siehst du, welcher Code wirklich läuft
 const BLATT = "Anmeldungen";
 const BESTAETIGUNG_SENDEN = true; // auf false setzen, wenn keine Bestätigungs-Mail rausgehen soll
 const SEITE = "https://lynesaaronpieper.github.io/nachgluehen/";
@@ -28,23 +29,28 @@ function doPost(e) {
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
+  let zeile = 0, sh;
   try {
-    const sh = blatt_();
+    sh = blatt_();
+    const werte = [new Date(), name, email, personen, p.kuenftig === "ja" ? "ja" : "nein", String(p.quelle || "").slice(0, 40)];
     // Doppelte Anmeldung mit derselben E-Mail: Zeile aktualisieren statt neu anlegen
     const last = sh.getLastRow();
     if (last > 1) {
       const mails = sh.getRange(2, 3, last - 1, 1).getValues().map(r => String(r[0]).toLowerCase());
       const i = mails.indexOf(email);
-      if (i >= 0) {
-        sh.getRange(i + 2, 1, 1, 6).setValues([[new Date(), name, email, personen, p.kuenftig === "ja" ? "ja" : "nein", p.quelle || ""]]);
-        return antwort_({ ok: true, doppelt: true });
-      }
+      if (i >= 0) zeile = i + 2;
     }
-    sh.appendRow([new Date(), name, email, personen, p.kuenftig === "ja" ? "ja" : "nein", String(p.quelle || "").slice(0, 40)]);
+    if (zeile) sh.getRange(zeile, 1, 1, 6).setValues([werte]);
+    else { sh.appendRow(werte); zeile = sh.getLastRow(); }
   } finally {
     lock.releaseLock();
   }
-  bestaetigung_(name, email, personen);
+  // Bestätigung verschicken (auch bei erneuter Anmeldung) und das Ergebnis in Spalte G notieren
+  const status = bestaetigung_(name, email, personen);
+  try {
+    if (!sh.getRange(1, 7).getValue()) sh.getRange(1, 7).setValue("Bestätigungs-Mail").setFontWeight("bold");
+    sh.getRange(zeile, 7).setValue(status);
+  } catch (err) {}
   return antwort_({ ok: true });
 }
 
@@ -64,7 +70,7 @@ function antwort_(obj) {
 // Bestätigungs-Mail an neue Anmeldungen. Geht von deinem Google-Konto raus (max. ca. 100 Mails pro Tag).
 // Ein Fehler beim Mailversand verhindert die Anmeldung nicht.
 function bestaetigung_(name, email, personen) {
-  if (!BESTAETIGUNG_SENDEN) return;
+  if (!BESTAETIGUNG_SENDEN) return "ausgeschaltet";
   try {
     const vorname = String(name).split(" ")[0].replace(/[<>&"]/g, "");
     const wer = personen > 1 ? "Ihr seid mit " + personen + " Personen angemeldet." : "Du bist angemeldet.";
@@ -104,8 +110,10 @@ function bestaetigung_(name, email, personen) {
         '<p style="margin:0;padding:14px 8px 0;font-size:13px;line-height:1.5;color:#FFFFFF">Du kannst doch nicht? Antworte einfach auf diese Mail, dann streichen wir dich.</p>') +
       "</div></div></div></body></html>";
     MailApp.sendEmail({ to: email, subject: "Du glühst mit! Nachglühen am 26.12.", body: text, htmlBody: html, name: "Nachglühen · Lynes & Henry" });
+    return "gesendet " + Utilities.formatDate(new Date(), "Europe/Berlin", "dd.MM. HH:mm") + " (Code " + VERSION + ")";
   } catch (err) {
     console.error("Bestätigungs-Mail fehlgeschlagen: " + err);
+    return "FEHLER: " + err;
   }
 }
 
