@@ -96,3 +96,11 @@ function bestaetigung_(name, email, personen) {
     console.error("Bestätigungs-Mail fehlgeschlagen: " + err);
   }
 }
+
+// EINMAL VON HAND AUSFÜHREN: oben "testMail" auswählen und auf "Ausführen" klicken.
+// Google fragt dabei nach der Erlaubnis zum Mailversand. Danach kommt eine Test-Mail an deine eigene Adresse.
+function testMail() {
+  const ich = Session.getActiveUser().getEmail();
+  MailApp.sendEmail({ to: ich, subject: "Test: Nachglühen-Bestätigung funktioniert", body: "Der Mailversand ist freigeschaltet. Verbleibende Mails heute: " + MailApp.getRemainingDailyQuota() });
+  bestaetigung_("Test Person", ich, 2);
+}
