@@ -3,6 +3,8 @@
  * In das Sheet über Erweiterungen > Apps Script einfügen und als Web-App bereitstellen.
  */
 const BLATT = "Anmeldungen";
+const BESTAETIGUNG_SENDEN = true; // auf false setzen, wenn keine Bestätigungs-Mail rausgehen soll
+const SEITE = "https://lynesaaronpieper.github.io/nachgluehen/";
 
 function blatt_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -42,6 +44,7 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+  bestaetigung_(name, email, personen);
   return antwort_({ ok: true });
 }
 
@@ -56,4 +59,40 @@ function doGet() {
 
 function antwort_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Bestätigungs-Mail an neue Anmeldungen. Geht von deinem Google-Konto raus (max. ca. 100 Mails pro Tag).
+// Ein Fehler beim Mailversand verhindert die Anmeldung nicht.
+function bestaetigung_(name, email, personen) {
+  if (!BESTAETIGUNG_SENDEN) return;
+  try {
+    const vorname = String(name).split(" ")[0].replace(/[<>&"]/g, "");
+    const wer = personen > 1 ? "Ihr seid mit " + personen + " Personen angemeldet." : "Du bist angemeldet.";
+    const text = "Hi " + vorname + ",\n\n" + wer + " Schön, dass du dabei bist!\n\n" +
+      "NACHGLÜHEN · House & Wein\n26.12. · ab 18 Uhr · Open End\nAmici e Vino, Mittelstr. 11, 58095 Hagen\nEintritt frei\n\n" +
+      "Ab 18 Uhr gibt es Wein, ab ca. 20 Uhr legen wir House auf.\nBring gern deine Leute mit: " + SEITE + "\n\n" +
+      "Bis dahin!\nLynes & Henry\n\n" +
+      "Du kannst doch nicht? Antworte einfach auf diese Mail, dann streichen wir dich.";
+    const html =
+      '<div style="background:#B20D1C;padding:28px 16px;font-family:Helvetica,Arial,sans-serif">' +
+      '<div style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:20px;overflow:hidden">' +
+      '<div style="background:#0E4B30;color:#ffffff;padding:28px 24px;text-align:center">' +
+      '<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#E9B949">Zweiter Weihnachtstag · House &amp; Wein</div>' +
+      '<div style="font-size:36px;font-weight:800;letter-spacing:1px;margin-top:8px">NACHGLÜHEN</div></div>' +
+      '<div style="padding:24px;color:#1A1A1A;font-size:16px;line-height:1.5">' +
+      '<p style="margin:0 0 14px">Hi ' + vorname + ',</p>' +
+      '<p style="margin:0 0 18px"><b>' + wer + '</b> Schön, dass du dabei bist!</p>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:15px">' +
+      '<tr><td style="padding:8px 0;border-top:1px solid #eee;color:#777;width:90px">Wann</td><td style="padding:8px 0;border-top:1px solid #eee"><b>26.12. · ab 18 Uhr · Open End</b></td></tr>' +
+      '<tr><td style="padding:8px 0;border-top:1px solid #eee;color:#777">Wo</td><td style="padding:8px 0;border-top:1px solid #eee">Amici e Vino, Mittelstr. 11, 58095 Hagen</td></tr>' +
+      '<tr><td style="padding:8px 0;border-top:1px solid #eee;color:#777">Ablauf</td><td style="padding:8px 0;border-top:1px solid #eee">ab 18 Uhr Wein, ab ca. 20 Uhr House</td></tr>' +
+      '<tr><td style="padding:8px 0;border-top:1px solid #eee;border-bottom:1px solid #eee;color:#777">Eintritt</td><td style="padding:8px 0;border-top:1px solid #eee;border-bottom:1px solid #eee">frei</td></tr></table>' +
+      '<p style="margin:20px 0 0;text-align:center"><a href="' + SEITE + '" style="display:inline-block;background:#B20D1C;color:#ffffff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px">Freunde einladen</a></p>' +
+      '<p style="margin:20px 0 0">Bis dahin!<br>Lynes &amp; Henry</p>' +
+      '<p style="margin:18px 0 0;font-size:13px;color:#777">Du kannst doch nicht? Antworte einfach auf diese Mail, dann streichen wir dich.</p>' +
+      '</div></div></div>';
+    MailApp.sendEmail({ to: email, subject: "Du glühst mit! Nachglühen am 26.12.", body: text, htmlBody: html, name: "Nachglühen · Lynes & Henry" });
+  } catch (err) {
+    console.error("Bestätigungs-Mail fehlgeschlagen: " + err);
+  }
 }
