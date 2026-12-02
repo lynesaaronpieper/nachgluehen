@@ -124,6 +124,8 @@ formular.addEventListener("submit", async (e) => {
     try { localStorage.setItem("nachgluehen-angemeldet", name); } catch (e) {}
     fertig(name);
   } catch (err) {
+    // Vorschau innerhalb von Claude: dort sind Verbindungen nach außen gesperrt, also nur so tun als ob
+    if (/claude/i.test(location.hostname)) { console.info("Vorschau: Anmeldung nicht gespeichert"); return fertig(name); }
     knopf.disabled = false;
     knopf.textContent = "Ich glühe mit";
     zeigeFehler("Das hat nicht geklappt. Bitte prüf deine Verbindung und versuch es noch mal.");
