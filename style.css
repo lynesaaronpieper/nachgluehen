@@ -609,3 +609,4 @@ input[aria-invalid="true"] { border-color: var(--gold); background: rgba(233,185
 @keyframes eq { from { height: 4px; } to { height: 18px; } }
 @media (prefers-reduced-motion: reduce) { .musik-an .eq i { animation: none; height: 12px; } }
 .dj span { font-size: 13px; overflow-wrap: normal; white-space: nowrap; } .dj { padding: 18px 14px 14px; }
+.etikett svg { transform: none; width: 38%; } .etikett::after { display: none; }
