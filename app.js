@@ -5,7 +5,7 @@
    Solange sie leer ist, läuft die Seite im Vorschau-Modus:
    Das Formular funktioniert, speichert aber nichts.
    ========================================================== */
-const ANMELDE_URL = "https://script.google.com/macros/s/AKfycbxPc3Twqs6Yq4amXnqHFF8qy-U3wCjVy-OmI70cZA2iN34HzAKklw9OOiBcCrCr7L--/exec";
+const ANMELDE_URL = "https://script.google.com/macros/s/AKfycbxchflA0bLj5eDGDowa7ftrMZAXsa0qa8kFYMAsmEmOOotnIvLzXt8mf5bWrWH03LbJ/exec";
 
 // Zähler „Schon X dabei“ erst ab dieser Personenzahl zeigen
 const ZAEHLER_AB = 25;
