@@ -2,7 +2,7 @@
  * Nachglühen – Anmeldungen ins Google Sheet
  * In das Sheet über Erweiterungen > Apps Script einfügen und als Web-App bereitstellen.
  */
-const VERSION = "2026-12-03 f"; // steht nach einer Anmeldung in Spalte G, so siehst du, welcher Code wirklich läuft
+const VERSION = "2026-12-03 g"; // steht nach einer Anmeldung in Spalte G, so siehst du, welcher Code wirklich läuft
 const BLATT = "Anmeldungen";
 const BESTAETIGUNG_SENDEN = true; // auf false setzen, wenn keine Bestätigungs-Mail rausgehen soll
 const MAIL_SCHLICHT = true; // true = schlichte Mail ohne Bild und Tricks (kommt am sichersten an), false = aufwendiges Design
@@ -110,19 +110,26 @@ function bestaetigung_(name, email, personen) {
       w('<p style="margin:0;padding:22px 8px 0;font-size:16px;line-height:1.5;color:#FFFFFF">Bis dahin!<br><b>Lynes &amp; Henry</b></p>' +
         '<p style="margin:0;padding:14px 8px 0;font-size:13px;line-height:1.5;color:#FFFFFF">Du kannst doch nicht? Antworte einfach auf diese Mail, dann streichen wir dich.</p>') +
       "</div></div></div></body></html>";
+    const reihe = (l, wert) => '<tr><td style="padding:10px 0;border-top:1px solid #EADFD2;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#B20D1C;width:84px;vertical-align:top;line-height:24px"><b>' + l +
+      '</b></td><td style="padding:10px 0;border-top:1px solid #EADFD2;font-size:16px;line-height:24px;color:#1A1A1A">' + wert + "</td></tr>";
     const schlicht =
-      '<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#1A1A1A;max-width:520px">' +
-      '<p style="margin:0 0 4px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#B20D1C"><b>Zweiter Weihnachtstag · House &amp; Wein</b></p>' +
-      '<p style="margin:0 0 18px;font-size:34px;line-height:1.1;color:#B20D1C"><b>Nachglühen</b></p>' +
-      "<p>Hi " + vorname + ",</p>" +
-      "<p><b>" + wer + "</b> Schön, dass du dabei bist!</p>" +
-      "<p><b>Wann:</b> 26.12. · ab 18 Uhr · Open End<br>" +
-      "<b>Wo:</b> Amici e Vino, Mittelstr. 11, 58095 Hagen<br>" +
-      "<b>Ablauf:</b> Einlass ab 18 Uhr, Wein den ganzen Abend. Ab ca. 20 Uhr legen Lynes &amp; Henry House auf.<br>" +
-      "<b>Eintritt:</b> frei</p>" +
-      '<p>Bring gern deine Leute mit: <a href="' + SEITE + '" style="color:#B20D1C">' + SEITE.replace("https://", "").replace(/\/$/, "") + "</a></p>" +
-      "<p>Bis dahin!<br><b>Lynes &amp; Henry</b></p>" +
-      '<p style="font-size:13px;color:#555555">Du kannst doch nicht? Antworte einfach auf diese Mail, dann streichen wir dich.</p></div>';
+      '<div style="font-family:Helvetica,Arial,sans-serif;max-width:520px;margin:0 auto">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-radius:24px;overflow:hidden;border:1px solid #EADFD2">' +
+      '<tr><td bgcolor="#B20D1C" style="background-color:#B20D1C;padding:28px 26px 26px;border-radius:24px 24px 0 0">' +
+      '<p style="margin:0 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#E9B949"><b>Zweiter Weihnachtstag · House &amp; Wein</b></p>' +
+      '<p style="margin:0;font-size:40px;line-height:1.05;letter-spacing:-1px;color:#FFFFFF"><b>Nachglühen</b></p></td></tr>' +
+      '<tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:26px 26px 28px;font-size:16px;line-height:1.5;color:#1A1A1A">' +
+      '<p style="margin:0 0 6px">Hi ' + vorname + ",</p>" +
+      '<p style="margin:0 0 20px"><b style="font-size:20px">' + wer + "</b><br>Schön, dass du dabei bist!</p>" +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-bottom:1px solid #EADFD2">' +
+      reihe("Wann", "<b>26.12. · ab 18 Uhr · Open End</b>") +
+      reihe("Wo", "Amici e Vino<br>Mittelstr. 11, 58095 Hagen") +
+      reihe("Ablauf", "Einlass ab 18 Uhr, Wein den ganzen Abend.<br>Ab ca. 20 Uhr legen Lynes &amp; Henry House auf.") +
+      reihe("Eintritt", "frei") + "</table>" +
+      '<p style="margin:26px 0 6px;text-align:center"><a href="' + SEITE + '" style="display:inline-block;background-color:#0E4B30;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:14px 30px;border-radius:999px">Freunde einladen</a></p>' +
+      '<p style="margin:22px 0 0">Bis dahin!<br><b>Lynes &amp; Henry</b></p>' +
+      '<p style="margin:14px 0 0;font-size:13px;color:#666666">Du kannst doch nicht? Antworte einfach auf diese Mail, dann streichen wir dich.</p>' +
+      "</td></tr></table></div>";
     MailApp.sendEmail({ to: email, subject: "Du glühst mit! Nachglühen am 26.12.", body: text, htmlBody: MAIL_SCHLICHT ? schlicht : html, name: "Lynes & Henry" });
     let rest = "";
     try { rest = ", heute noch " + MailApp.getRemainingDailyQuota() + " Mails frei"; } catch (e2) {}
