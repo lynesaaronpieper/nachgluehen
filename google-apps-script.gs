@@ -2,7 +2,7 @@
  * Nachglühen – Anmeldungen ins Google Sheet
  * In das Sheet über Erweiterungen > Apps Script einfügen und als Web-App bereitstellen.
  */
-const VERSION = "2026-12-03 d"; // steht nach einer Anmeldung in Spalte G, so siehst du, welcher Code wirklich läuft
+const VERSION = "2026-12-03 e"; // steht nach einer Anmeldung in Spalte G, so siehst du, welcher Code wirklich läuft
 const BLATT = "Anmeldungen";
 const BESTAETIGUNG_SENDEN = true; // auf false setzen, wenn keine Bestätigungs-Mail rausgehen soll
 const SEITE = "https://lynesaaronpieper.github.io/nachgluehen/";
@@ -76,7 +76,7 @@ function bestaetigung_(name, email, personen) {
     const wer = personen > 1 ? "Ihr seid mit " + personen + " Personen angemeldet." : "Du bist angemeldet.";
     const text = "Hi " + vorname + ",\n\n" + wer + " Schön, dass du dabei bist!\n\n" +
       "NACHGLÜHEN · House & Wein\n26.12. · ab 18 Uhr · Open End\nAmici e Vino, Mittelstr. 11, 58095 Hagen\nEintritt frei\n\n" +
-      "Ab 18 Uhr gibt es Wein, ab ca. 20 Uhr legen wir House auf.\nBring gern deine Leute mit: " + SEITE + "\n\n" +
+      "Einlass ist ab 18 Uhr, Wein gibt es den ganzen Abend. Ab ca. 20 Uhr legen Lynes & Henry House auf.\nBring gern deine Leute mit: " + SEITE + "\n\n" +
       "Bis dahin!\nLynes & Henry\n\n" +
       "Du kannst doch nicht? Antworte einfach auf diese Mail, dann streichen wir dich.";
     // Dunkelmodus-Schutz für Gmail: Farbflächen als Verlauf (werden nicht umgefärbt), weiße Schrift
@@ -102,7 +102,7 @@ function bestaetigung_(name, email, personen) {
         '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;border-bottom:1px solid #C4525C">' +
         zeile("Wann", "<b>26.12. · ab 18 Uhr · Open End</b>") +
         zeile("Wo", 'Amici e Vino<br><a href="' + karte + '" style="color:#FFFFFF;text-decoration:underline">Mittelstr. 11, 58095 Hagen</a>') +
-        zeile("Ablauf", "ab 18 Uhr Wein, ab ca. 20 Uhr House") +
+        zeile("Ablauf", "Einlass ab 18 Uhr, Wein den ganzen Abend.<br>Ab ca. 20 Uhr legen Lynes &amp; Henry House auf.") +
         zeile("Eintritt", "frei") + "</table>" +
         '<p style="margin:24px 0 4px;text-align:center"><a href="' + SEITE + '" style="display:inline-block;border:2px solid #FFFFFF;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:13px 30px;border-radius:999px">Freunde einladen</a></p>' +
         "</div>") + "</div>" +
