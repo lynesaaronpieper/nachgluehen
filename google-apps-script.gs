@@ -6,7 +6,7 @@ const VERSION = "2026-12-03 g"; // steht nach einer Anmeldung in Spalte G, so si
 const BLATT = "Anmeldungen";
 const BESTAETIGUNG_SENDEN = true; // auf false setzen, wenn keine Bestätigungs-Mail rausgehen soll
 const MAIL_SCHLICHT = true; // true = schlichte Mail ohne Bild und Tricks (kommt am sichersten an), false = aufwendiges Design
-const SEITE = "https://lynesaaronpieper.github.io/nachgluehen/";
+const SEITE = "https://xn--nachglhen-hagen-4vb.de/";
 
 function blatt_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
