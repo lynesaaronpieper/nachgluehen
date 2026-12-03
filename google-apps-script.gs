@@ -2,9 +2,10 @@
  * Nachglühen – Anmeldungen ins Google Sheet
  * In das Sheet über Erweiterungen > Apps Script einfügen und als Web-App bereitstellen.
  */
-const VERSION = "2026-12-03 e"; // steht nach einer Anmeldung in Spalte G, so siehst du, welcher Code wirklich läuft
+const VERSION = "2026-12-03 f"; // steht nach einer Anmeldung in Spalte G, so siehst du, welcher Code wirklich läuft
 const BLATT = "Anmeldungen";
 const BESTAETIGUNG_SENDEN = true; // auf false setzen, wenn keine Bestätigungs-Mail rausgehen soll
+const MAIL_SCHLICHT = true; // true = schlichte Mail ohne Bild und Tricks (kommt am sichersten an), false = aufwendiges Design
 const SEITE = "https://lynesaaronpieper.github.io/nachgluehen/";
 
 function blatt_() {
@@ -109,8 +110,23 @@ function bestaetigung_(name, email, personen) {
       w('<p style="margin:0;padding:22px 8px 0;font-size:16px;line-height:1.5;color:#FFFFFF">Bis dahin!<br><b>Lynes &amp; Henry</b></p>' +
         '<p style="margin:0;padding:14px 8px 0;font-size:13px;line-height:1.5;color:#FFFFFF">Du kannst doch nicht? Antworte einfach auf diese Mail, dann streichen wir dich.</p>') +
       "</div></div></div></body></html>";
-    MailApp.sendEmail({ to: email, subject: "Du glühst mit! Nachglühen am 26.12.", body: text, htmlBody: html, name: "Nachglühen · Lynes & Henry" });
-    return "gesendet " + Utilities.formatDate(new Date(), "Europe/Berlin", "dd.MM. HH:mm") + " (Code " + VERSION + ")";
+    const schlicht =
+      '<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#1A1A1A;max-width:520px">' +
+      '<p style="margin:0 0 4px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#B20D1C"><b>Zweiter Weihnachtstag · House &amp; Wein</b></p>' +
+      '<p style="margin:0 0 18px;font-size:34px;line-height:1.1;color:#B20D1C"><b>Nachglühen</b></p>' +
+      "<p>Hi " + vorname + ",</p>" +
+      "<p><b>" + wer + "</b> Schön, dass du dabei bist!</p>" +
+      "<p><b>Wann:</b> 26.12. · ab 18 Uhr · Open End<br>" +
+      "<b>Wo:</b> Amici e Vino, Mittelstr. 11, 58095 Hagen<br>" +
+      "<b>Ablauf:</b> Einlass ab 18 Uhr, Wein den ganzen Abend. Ab ca. 20 Uhr legen Lynes &amp; Henry House auf.<br>" +
+      "<b>Eintritt:</b> frei</p>" +
+      '<p>Bring gern deine Leute mit: <a href="' + SEITE + '" style="color:#B20D1C">' + SEITE.replace("https://", "").replace(/\/$/, "") + "</a></p>" +
+      "<p>Bis dahin!<br><b>Lynes &amp; Henry</b></p>" +
+      '<p style="font-size:13px;color:#555555">Du kannst doch nicht? Antworte einfach auf diese Mail, dann streichen wir dich.</p></div>';
+    MailApp.sendEmail({ to: email, subject: "Du glühst mit! Nachglühen am 26.12.", body: text, htmlBody: MAIL_SCHLICHT ? schlicht : html, name: "Lynes & Henry" });
+    let rest = "";
+    try { rest = ", heute noch " + MailApp.getRemainingDailyQuota() + " Mails frei"; } catch (e2) {}
+    return "gesendet " + Utilities.formatDate(new Date(), "Europe/Berlin", "dd.MM. HH:mm") + " (Code " + VERSION + rest + ")";
   } catch (err) {
     console.error("Bestätigungs-Mail fehlgeschlagen: " + err);
     return "FEHLER: " + err;
