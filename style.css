@@ -635,3 +635,16 @@ input[aria-invalid="true"] { border-color: var(--gold); background: rgba(233,185
   .spieler { left: 28px; bottom: 28px; transform: none; }
   .spieler:hover { transform: scale(1.03); } .spieler:active { transform: scale(0.97); }
 }
+
+/* ---------- Gastgeber-Logo ---------- */
+.gastgeber { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 12px; border-radius: 22px; color: var(--weiss); text-decoration: none;
+  background: rgba(255,255,255,0.10); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 12px 26px rgba(30,0,6,0.28); transition: transform 0.2s, background 0.2s; }
+.gastgeber:hover { transform: translateY(-2px); background: rgba(255,255,255,0.16); }
+.gg-logo { flex: 0 0 42%; max-width: 210px; background: #081010; border-radius: 14px; overflow: hidden; display: block; box-shadow: inset 0 0 0 1px rgba(233,185,73,0.35); }
+.gg-logo img, .fuss-logo img { display: block; width: 100%; height: auto; }
+.gg-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.gg-text i { font-style: normal; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.gg-text b { font-size: 22px; font-weight: 800; line-height: 1.1; }
+.gg-text span { font-size: 14px; color: rgba(255,255,255,0.82); }
+.fuss-logo { display: block; width: 190px; margin: 0 auto 14px; background: #081010; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px rgba(30,0,6,0.35); }
+@media (max-width: 420px) { .gastgeber { flex-direction: column; align-items: stretch; text-align: center; } .gg-logo { flex: none; max-width: none; } }
