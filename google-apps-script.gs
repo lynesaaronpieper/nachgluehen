@@ -2,10 +2,11 @@
  * Nachglühen – Anmeldungen ins Google Sheet
  * In das Sheet über Erweiterungen > Apps Script einfügen und als Web-App bereitstellen.
  */
-const VERSION = "2026-12-03 g"; // steht nach einer Anmeldung in Spalte G, so siehst du, welcher Code wirklich läuft
+const VERSION = "2026-12-07 h"; // steht nach einer Anmeldung in Spalte G, so siehst du, welcher Code wirklich läuft
 const BLATT = "Anmeldungen";
 const BESTAETIGUNG_SENDEN = true; // auf false setzen, wenn keine Bestätigungs-Mail rausgehen soll
 const MAIL_SCHLICHT = true; // true = schlichte Mail ohne Bild und Tricks (kommt am sichersten an), false = aufwendiges Design
+const ANMELDE_SCHLUSS = "2026-12-07T20:00:00+01:00"; // ab dann werden keine Anmeldungen mehr angenommen ("" = offen)
 const SEITE = "https://xn--nachglhen-hagen-4vb.de/";
 
 function blatt_() {
@@ -23,6 +24,7 @@ function blatt_() {
 function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.website) return antwort_({ ok: true }); // Spam-Falle
+  if (ANMELDE_SCHLUSS && new Date() >= new Date(ANMELDE_SCHLUSS)) return antwort_({ ok: false, fehler: "geschlossen" });
   const name = String(p.name || "").trim().slice(0, 120);
   const email = String(p.email || "").trim().toLowerCase().slice(0, 200);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return antwort_({ ok: false, fehler: "ungueltig" });

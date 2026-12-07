@@ -9,6 +9,9 @@ const ANMELDE_URL = "https://script.google.com/macros/s/AKfycbx213tAi6e0TbfLq9yd
 
 // Zähler „Schon X dabei“ erst ab dieser Personenzahl zeigen
 const ZAEHLER_AB = 25;
+// Ab diesem Zeitpunkt ist die Gästeliste geschlossen (leer lassen = offen)
+const ANMELDE_SCHLUSS = "2026-12-07T20:00:00+01:00";
+function listeZu() { return !!ANMELDE_SCHLUSS && Date.now() >= new Date(ANMELDE_SCHLUSS).getTime(); }
 
 /* ---------- Schnee ---------- */
 (function schnee() {
@@ -102,6 +105,7 @@ formular.addEventListener("submit", async (e) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return zeigeFehler("Bitte prüf deine E-Mail-Adresse.", f.email);
   if (!f.datenschutz.checked) return zeigeFehler("Bitte bestätige noch die Datenschutzhinweise.", f.datenschutz);
   if (f.website.value) return fertig(name); // Bot: so tun, als ob
+  if (listeZu()) return schliesseListe();
 
   const daten = new URLSearchParams({
     name,
@@ -131,6 +135,23 @@ formular.addEventListener("submit", async (e) => {
     zeigeFehler("Das hat nicht geklappt. Bitte prüf deine Verbindung und versuch es noch mal.");
   }
 });
+
+function schliesseListe() {
+  const danke = document.getElementById("danke");
+  if (!danke.hidden) return; // wer gerade seine Bestätigung sieht, behält sie
+  document.getElementById("formular-bereich").hidden = true;
+  document.getElementById("voll").hidden = false;
+  const e = document.getElementById("eintritt-text");
+  if (e) e.textContent = "frei, Gästeliste geschlossen";
+  let dabei = "";
+  try { dabei = localStorage.getItem("nachgluehen-angemeldet") || ""; } catch (err) {}
+  if (dabei) document.getElementById("voll-text").textContent = "Die Gästeliste ist geschlossen. Du stehst drauf, wir sehen uns am 26.12. ab 18 Uhr!";
+}
+(function schlussWache() {
+  if (!ANMELDE_SCHLUSS) return;
+  if (listeZu()) return schliesseListe();
+  const t = setInterval(() => { if (listeZu()) { clearInterval(t); schliesseListe(); } }, 15000);
+})();
 
 function fertig(name) {
   document.getElementById("formular-bereich").hidden = true;

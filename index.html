@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://xn--nachglhen-hagen-4vb.de/img/vorschau.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <div class="bokeh" id="bokeh" aria-hidden="true"></div>
@@ -78,7 +78,7 @@
         <dl>
           <div><dt>Wo</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Amici+e+Vino+Mittelstra%C3%9Fe+11+58095+Hagen" target="_blank" rel="noopener">Amici e Vino, Mittelstr. 11, Hagen</a></dd></div>
           <div><dt>Musik</dt><dd>House mit Lynes b2b Henry</dd></div>
-          <div><dt>Eintritt</dt><dd>frei, nur kurz anmelden</dd></div>
+          <div><dt>Eintritt</dt><dd id="eintritt-text">frei, nur kurz anmelden</dd></div>
         </dl>
       </section>
 
@@ -119,6 +119,12 @@
         </form>
       </div>
   
+      <div id="voll" hidden>
+        <h2>Wir sind voll!</h2>
+        <p id="voll-text">Danke für den Wahnsinns-Andrang. Die Gästeliste ist geschlossen, neue Anmeldungen sind nicht mehr möglich.</p>
+        <p class="klein-hinweis">Du stehst auf der Liste und kannst doch nicht? Antworte einfach auf deine Bestätigungsmail, dann wird ein Platz frei.</p>
+      </div>
+
       <div id="danke" hidden>
         <h2>Du glühst mit!</h2>
         <p>Schön, dass du dabei bist. Am 26.12. ab 18 Uhr im Amici e Vino, wir freuen uns auf dich.</p>
@@ -178,8 +184,8 @@
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 
-<script src="app.js?v=11"></script>
-<script src="effekte.js?v=11"></script>
-<script src="musik.js?v=11"></script>
+<script src="app.js?v=12"></script>
+<script src="effekte.js?v=12"></script>
+<script src="musik.js?v=12"></script>
 </body>
 </html>
